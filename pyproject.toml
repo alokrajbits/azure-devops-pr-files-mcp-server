@@ -1,0 +1,44 @@
+[project]
+name = "devops-pr-mcp-server"
+version = "0.1.0"
+description = "A Model Context Protocol (MCP) server for fetching Azure DevOps pull request file changes"
+readme = "README.md"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = ["mcp", "azure", "devops", "pull-request", "server"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "mcp[cli]>=1.13.1",
+    "requests>=2.32.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/devops-pr-mcp-server"
+Repository = "https://github.com/yourusername/devops-pr-mcp-server"
+Issues = "https://github.com/yourusername/devops-pr-mcp-server/issues"
+
+[project.scripts]
+devops-pr-mcp-server = "devops_pr_mcp_server.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/devops_pr_mcp_server"]
